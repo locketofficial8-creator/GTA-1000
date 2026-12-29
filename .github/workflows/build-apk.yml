@@ -1,0 +1,24 @@
+name: Build Android APK
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+    paths:
+      - '.github/workflows/build-apk.yml'
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v4
+
+      - name: Unzip project if zipped
+        run: |
+          if [ -f "coastline_city_apk_ready.zip" ]; then
+            unzip -o coastline_city_apk_ready.zip -d game_project
+          fi
+
+      - name: List files
+        run: ls -la && ls -la game_project 2>/dev/null || true
